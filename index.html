@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Fatigue</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --ink: #1f2a2e;
+      --muted: #5b6669;
+      --accent: #d9603b;
+      --accent-soft: #f4d9cf;
+      --card: #ffffff;
+      --line: #e3ddd4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    header p.kicker {
+      font-family: system-ui, -apple-system, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+    header p.lede {
+      max-width: 38rem;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+    main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    section { margin-bottom: 3.5rem; }
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    h2 span { color: var(--accent); }
+    p { margin-bottom: 1rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card h3 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .card p { font-size: 0.95rem; color: var(--muted); margin: 0; }
+
+    /* Tally tool */
+    .tally {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.75rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .tally p { font-family: Georgia, serif; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+    .buttons button {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .buttons button:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .meter {
+      height: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .status { display: flex; justify-content: space-between; margin-top: 0.75rem; font-size: 0.95rem; }
+    .status strong { font-size: 1.1rem; }
+    #message { margin-top: 1rem; color: var(--muted); min-height: 1.5rem; }
+    #reset {
+      margin-top: 1rem;
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: underline;
+    }
+
+    ol.tips { padding-left: 1.25rem; }
+    ol.tips li { margin-bottom: 0.75rem; }
+    ol.tips li strong { color: var(--ink); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--line);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">Too many choices</p>
+    <h1>Decision Fatigue</h1>
+    <p class="lede">Every choice you make takes a little out of you. Make enough of them and later decisions start getting worse.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>What is it<span>?</span></h2>
+      <p>Decision fatigue is the idea that the quality of our choices drops after a long stretch of making them. As mental energy runs low, people tend to take shortcuts. They go with the default, put the choice off, or act on impulse.</p>
+      <p>It explains why a simple question like "what's for dinner?" can feel exhausting at the end of a busy day, even though the stakes are low.</p>
+    </section>
+
+    <section>
+      <h2>Signs you might be running on empty</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Procrastinating</h3>
+          <p>Putting off choices you would normally make quickly.</p>
+        </div>
+        <div class="card">
+          <h3>Impulsiveness</h3>
+          <p>Grabbing whatever is easiest, like snacks or impulse buys.</p>
+        </div>
+        <div class="card">
+          <h3>Avoidance</h3>
+          <p>Saying "whatever you want" just to make the choice go away.</p>
+        </div>
+        <div class="card">
+          <h3>Irritability</h3>
+          <p>Feeling frustrated by small, ordinary decisions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Count your decisions</h2>
+      <div class="tally">
+        <p>Tap a button each time you make a choice today and watch your decision meter fill up.</p>
+        <div class="buttons">
+          <button data-label="What to wear">👕 What to wear</button>
+          <button data-label="What to eat">🍳 What to eat</button>
+          <button data-label="Reply to a message">💬 Reply to a message</button>
+          <button data-label="Buy something">🛒 Buy something</button>
+          <button data-label="Schoolwork or work task">📚 Work / school task</button>
+          <button data-label="What to watch">📺 What to watch</button>
+        </div>
+        <div class="meter"><div class="meter-fill" id="fill"></div></div>
+        <div class="status">
+          <span>Decisions made: <strong id="count">0</strong></span>
+          <span id="level">Fresh</span>
+        </div>
+        <p id="message"></p>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to fight it</h2>
+      <ol class="tips">
+        <li><strong>Make big decisions early.</strong> Handle the important choices when your energy is highest, which for many people is the morning.</li>
+        <li><strong>Build routines.</strong> Plan meals, lay out clothes, and set regular schedules so everyday choices are already made.</li>
+        <li><strong>Limit your options.</strong> Narrow things down to two or three choices before deciding.</li>
+        <li><strong>Set defaults.</strong> Pick a go-to answer for recurring decisions and only revisit it when needed.</li>
+        <li><strong>Take breaks and eat.</strong> Rest and food help restore focus before a tough call.</li>
+        <li><strong>Sleep on it.</strong> If a decision can wait until tomorrow, let it.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Decision Fatigue · A project by mquismorio
+  </footer>
+
+  <script>
+    const MAX = 20;
+    let count = 0;
+    const countEl = document.getElementById('count');
+    const fillEl = document.getElementById('fill');
+    const levelEl = document.getElementById('level');
+    const messageEl = document.getElementById('message');
+
+    function levelFor(n) {
+      if (n === 0) return ['Fresh', ''];
+      if (n < 6) return ['Sharp', 'You are still thinking clearly.'];
+      if (n < 12) return ['Warming up', 'Your choices are adding up. Keep the big ones for later.'];
+      if (n < 18) return ['Tired', 'Time to lean on routines and defaults.'];
+      return ['Fatigued', 'Decision fatigue zone! Take a break before your next big choice.'];
+    }
+
+    function update(label) {
+      countEl.textContent = count;
+      fillEl.style.width = Math.min(count / MAX, 1) * 100 + '%';
+      const [level, msg] = levelFor(count);
+      levelEl.textContent = level;
+      messageEl.textContent = label ? `Last choice: ${label}. ${msg}` : msg;
+    }
+
+    document.querySelectorAll('.buttons button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        count++;
+        update(btn.dataset.label);
+      });
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      count = 0;
+      update();
+    });
+  </script>
+</body>
+</html>
