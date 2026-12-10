@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Fatigue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">Too many choices</p>
+    <h1>Decision Fatigue</h1>
+    <p class="lede">Every choice you make takes a little out of you. Make enough of them and later decisions start getting worse.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>What is it<span>?</span></h2>
+      <p>Decision fatigue is the idea that the quality of our choices drops after a long stretch of making them. As mental energy runs low, people tend to take shortcuts. They go with the default, put the choice off, or act on impulse.</p>
+      <p>It explains why a simple question like "what's for dinner?" can feel exhausting at the end of a busy day, even though the stakes are low.</p>
+    </section>
+
+    <section>
+      <h2>Signs you might be running on empty</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Procrastinating</h3>
+          <p>Putting off choices you would normally make quickly.</p>
+        </div>
+        <div class="card">
+          <h3>Impulsiveness</h3>
+          <p>Grabbing whatever is easiest, like snacks or impulse buys.</p>
+        </div>
+        <div class="card">
+          <h3>Avoidance</h3>
+          <p>Saying "whatever you want" just to make the choice go away.</p>
+        </div>
+        <div class="card">
+          <h3>Irritability</h3>
+          <p>Feeling frustrated by small, ordinary decisions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Count your decisions</h2>
+      <div class="tally">
+        <p>Tap a button each time you make a choice today and watch your decision meter fill up.</p>
+        <div class="buttons">
+          <button data-label="What to wear">👕 What to wear</button>
+          <button data-label="What to eat">🍳 What to eat</button>
+          <button data-label="Reply to a message">💬 Reply to a message</button>
+          <button data-label="Buy something">🛒 Buy something</button>
+          <button data-label="Schoolwork or work task">📚 Work / school task</button>
+          <button data-label="What to watch">📺 What to watch</button>
+        </div>
+        <div class="meter"><div class="meter-fill" id="fill"></div></div>
+        <div class="status">
+          <span>Decisions made: <strong id="count">0</strong></span>
+          <span id="level">Fresh</span>
+        </div>
+        <p id="message"></p>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to fight it</h2>
+      <ol class="tips">
+        <li><strong>Make big decisions early.</strong> Handle the important choices when your energy is highest, which for many people is the morning.</li>
+        <li><strong>Build routines.</strong> Plan meals, lay out clothes, and set regular schedules so everyday choices are already made.</li>
+        <li><strong>Limit your options.</strong> Narrow things down to two or three choices before deciding.</li>
+        <li><strong>Set defaults.</strong> Pick a go-to answer for recurring decisions and only revisit it when needed.</li>
+        <li><strong>Take breaks and eat.</strong> Rest and food help restore focus before a tough call.</li>
+        <li><strong>Sleep on it.</strong> If a decision can wait until tomorrow, let it.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Decision Fatigue · A project by mquismorio
+  </footer>
+
+  <script>
+    const MAX = 20;
+    let count = 0;
+    const countEl = document.getElementById('count');
+    const fillEl = document.getElementById('fill');
+    const levelEl = document.getElementById('level');
+    const messageEl = document.getElementById('message');
+
+    function levelFor(n) {
+      if (n === 0) return ['Fresh', ''];
+      if (n < 6) return ['Sharp', 'You are still thinking clearly.'];
+      if (n < 12) return ['Warming up', 'Your choices are adding up. Keep the big ones for later.'];
+      if (n < 18) return ['Tired', 'Time to lean on routines and defaults.'];
+      return ['Fatigued', 'Decision fatigue zone! Take a break before your next big choice.'];
+    }
+
+    function update(label) {
+      countEl.textContent = count;
+      fillEl.style.width = Math.min(count / MAX, 1) * 100 + '%';
+      const [level, msg] = levelFor(count);
+      levelEl.textContent = level;
+      messageEl.textContent = label ? `Last choice: ${label}. ${msg}` : msg;
+    }
+
+    document.querySelectorAll('.buttons button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        count++;
+        update(btn.dataset.label);
+      });
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      count = 0;
+      update();
+    });
+  </script>
+</body>
+</html>
